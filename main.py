@@ -16,6 +16,8 @@ def main():
         dest = "/output/entry.png"
     else:
         dest = os.path.join(here, "entry.png")
+    # The gate takes at most 1 MiB; the shipped picture is ~326 KB.
+    assert os.path.getsize(source) <= 1024 * 1024
     shutil.copyfile(source, dest)
 
 
